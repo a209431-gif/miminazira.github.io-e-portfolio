@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomBuddy e-Portfolio | Mimi Nazira</title>
+  <style>
+    :root {
+      --dark-green: #0F3D3E;
+      --main-green: #2E7D32;
+      --soft-green: #E8F5E9;
+      --page-green: #F1F8F4;
+      --accent: #A5D6A7;
+      --text: #102A22;
+      --muted: #607D6C;
+      --white: #FFFFFF;
+      --shadow: 0 12px 35px rgba(15, 61, 62, 0.13);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--page-green);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 61, 62, 0.96);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1.1rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 14px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--dark-green), #1B5E20 55%, #66BB6A);
+      color: var(--white);
+      padding: 80px 22px 70px;
+    }
+
+    .hero-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 30px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .profile-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .profile-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 12px 14px;
+      border-radius: 16px;
+    }
+
+    .profile-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      opacity: 0.82;
+      letter-spacing: 0.7px;
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 70px 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-title span {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--dark-green);
+      color: var(--white);
+      border-radius: 14px;
+      font-weight: 800;
+    }
+
+    h2 {
+      color: var(--dark-green);
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(15, 61, 62, 0.08);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .card h3 {
+      color: var(--dark-green);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--soft-green);
+      color: var(--dark-green);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .video {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #dfeee4;
+      overflow: hidden;
+    }
+
+    .video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .screenshot-placeholder {
+      margin: 14px 0;
+      border: 2px dashed #9CCC9D;
+      border-radius: 16px;
+      padding: 16px;
+      color: var(--muted);
+      background: var(--soft-green);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark-green);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-top: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #145D50;
+    }
+
+    .reflection-box {
+      background: var(--soft-green);
+      border-left: 6px solid var(--dark-green);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background: var(--white);
+      color: var(--dark-green);
+      border: 1px solid rgba(15, 61, 62, 0.15);
+      box-shadow: 0 8px 22px rgba(15, 61, 62, 0.08);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+
+    .resources-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      list-style: none;
+    }
+
+    .resources-list li {
+      background: var(--white);
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15, 61, 62, 0.08);
+    }
+
+    footer {
+      background: var(--dark-green);
+      color: var(--white);
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .hero-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resources-list {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        gap: 6px;
+      }
+
+      nav a {
+        font-size: 0.82rem;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home">BloomBuddy e-Portfolio</a>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-wrap">
+      <div>
+        <div class="pill">🌱 SDG 15: Life on Land</div>
+        <h1>MIMI NAZIRA BINTI MAZLAN</h1>
+        <p>
+          I am a Bachelor of Information Technology student at FTSM, Universiti Kebangsaan Malaysia.
+          This e-Portfolio documents my learning journey in Mobile Programming from Lab 1 to Project 2,
+          focusing on Android development using Jetpack Compose, Room, Firebase, APIs, and device sensors.
+        </p>
+        <p>
+          My chosen SDG is <strong>SDG 15: Life on Land</strong>, because protecting forests and encouraging
+          tree planting are important for biodiversity conservation and environmental sustainability.
+        </p>
+      </div>
+
+      <aside class="hero-card" aria-label="Student profile">
+        <div class="profile-grid">
+          <div class="profile-item"><strong>Name</strong>MIMI NAZIRA BINTI MAZLAN</div>
+          <div class="profile-item"><strong>Matric No.</strong>A209431</div>
+          <div class="profile-item"><strong>Programme</strong>Bachelor of Information Technology, FTSM UKM</div>
+          <div class="profile-item"><strong>Instructor</strong>DR. RIMANIZA BINTI ZAINAL ABIDIN</div>
+          <div class="profile-item"><strong>App Name</strong>BloomBuddy</div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="labs">
+      <div class="section-title">
+        <span>1</span>
+        <h2>Lab Submissions</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/Xwr6fuYazZE" title="Lab 1 UI video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Lab 1 — UI</span>
+            <h3>Static User Interface</h3>
+            <div class="screenshot-placeholder">Screenshot section: Add labelled Lab 1 screenshots here if required by your instructor.</div>
+            <p>In Lab 1, I learned how to create a static user interface using Jetpack Compose. I became familiar with composable functions, layouts, and basic UI components. This lab provided the foundation for later Android development tasks.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/Z0lcMFkIIk0" title="Lab 2 Interaction video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Lab 2 — Interaction</span>
+            <h3>State and User Input</h3>
+            <div class="screenshot-placeholder">Screenshot section: Add labelled Lab 2 screenshots here if required by your instructor.</div>
+            <p>In Lab 2, I implemented user interaction and state management. I learned how to capture user input, update the UI dynamically, and manage Compose state. This improved the interactivity of my application.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/pYB8ftl1tXs" title="Lab 3 Material Design video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Lab 3 — Material Design</span>
+            <h3>Material 3 Styling</h3>
+            <div class="screenshot-placeholder">Screenshot section: Add labelled Lab 3 screenshots here if required by your instructor.</div>
+            <p>Lab 3 introduced Material Design principles and theming. I learned how to create a consistent visual appearance using Material 3 components, typography, and colour schemes. This enhanced the professionalism of the application.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/_LR-soBOZH0" title="Lab 4 Navigation video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Lab 4 — Navigation</span>
+            <h3>Multi-Screen Flow</h3>
+            <div class="screenshot-placeholder">Screenshot section: Add labelled Lab 4 screenshots here if required by your instructor.</div>
+            <p>In Lab 4, I implemented navigation and multi-screen functionality using NavController. I also learned how to use ViewModel to share data between screens. This transformed the app from a single-screen UI into a multi-screen mobile application.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/TpvAA6Zbxgw" title="Lab 5 Room video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Lab 5 — Room Database</span>
+            <h3>Persistent Local Storage</h3>
+            <div class="screenshot-placeholder">Screenshot section: Add labelled Lab 5 screenshots here if required by your instructor.</div>
+            <p>In Lab 5, I integrated Room Database, DAO, Repository, and ViewModel. I learned how to store and retrieve data locally while maintaining application state. This enabled persistent storage where data remains available after restarting the application.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-title">
+        <span>2</span>
+        <h2>Project Submissions</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/LyC8HBzHV-0" title="Project 1 VSR video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Project 1 — Lab 4 + Working Features</span>
+            <h3>BloomBuddy: Tree Planting Tracker</h3>
+            <p><strong>Problem Statement:</strong> Many individuals want to contribute to environmental sustainability through tree planting, but there is often no simple platform to record planting activities and monitor progress. BloomBuddy provides a convenient way to track planted trees and encourage environmental awareness.</p>
+            <p><strong>Lessons Learned:</strong> Project 1 strengthened my understanding of navigation, ViewModel, and multi-screen application design. I learned how different components work together to create a complete Android application. The project also improved my debugging and problem-solving skills.</p>
+            <a class="btn" href="https://github.com/a209431-gif/MIMI-NAZIRA-MAZLAN" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="video"><iframe src="https://www.youtube.com/embed/pNgn2SHFCOo" title="Project 2 VSR video" allowfullscreen></iframe></div>
+          <div class="card-body">
+            <span class="tag">Project 2 — Lab 5 + API + Sensors + Cloud</span>
+            <h3>BloomBuddy: Advanced SDG 15 App</h3>
+            <p><strong>Problem Statement:</strong> Users require a smarter and more connected application to support tree planting activities. GPS Location, OpenWeather API, Firebase Firestore, Room Database, verification, and reward features were integrated to provide a more realistic mobile application experience.</p>
+            <p><strong>Lessons Learned:</strong> Project 2 enhanced my understanding of advanced Android development concepts. I successfully implemented local storage with Room, cloud storage with Firebase Firestore, internet data retrieval using Retrofit and OpenWeather API, and GPS sensor integration. These features transformed BloomBuddy into a fully connected and persistent mobile solution.</p>
+            <a class="btn" href="https://github.com/a209431-gif/A209431_MimiNazira_DrRimaniza_Project-2" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reflection">
+      <div class="section-title">
+        <span>3</span>
+        <h2>Reflection & Learning Journey</h2>
+      </div>
+      <div class="reflection-box">
+        <p>
+          Throughout this project, I progressively enhanced my SDG 15 Tree Planting Tracker application from a simple interface into a fully functional mobile application. In Lab 1 to Lab 4, I learned how to design user interfaces, manage user interactions, apply Material Design principles, implement multi-screen navigation, and share data using ViewModel. In Lab 5, I gained hands-on experience with Room Database, DAO, Repository, StateFlow, and persistent local storage, allowing data to remain available even after the application is restarted. Finally, in Project 2, I successfully integrated GPS location services, OpenWeather API, Firebase Firestore, and reward management features, which improved my understanding of cloud databases, internet data retrieval, hardware sensors, and real-world Android application development.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-title">
+        <span>4</span>
+        <h2>Skills & Tech Stack</h2>
+      </div>
+      <div class="skills">
+        <span class="skill">Kotlin</span>
+        <span class="skill">Jetpack Compose</span>
+        <span class="skill">Navigation Compose</span>
+        <span class="skill">ViewModel</span>
+        <span class="skill">StateFlow</span>
+        <span class="skill">Room Database</span>
+        <span class="skill">DAO</span>
+        <span class="skill">Repository Pattern</span>
+        <span class="skill">Retrofit</span>
+        <span class="skill">REST API</span>
+        <span class="skill">JSON</span>
+        <span class="skill">Firebase Firestore</span>
+        <span class="skill">GPS Location Services</span>
+        <span class="skill">Material Design 3</span>
+        <span class="skill">Android Studio</span>
+        <span class="skill">GitHub Pages</span>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="section-title">
+        <span>5</span>
+        <h2>Resources & References</h2>
+      </div>
+      <ul class="resources-list">
+        <li>OpenWeather API for live weather data.</li>
+        <li>Firebase Firestore for cloud community post storage.</li>
+        <li>Android Developer Documentation for Jetpack Compose, Navigation, ViewModel, and Room.</li>
+        <li>Retrofit and Gson Converter for REST API communication and JSON parsing.</li>
+        <li>Google Play Services Location API for GPS latitude and longitude.</li>
+        <li>GitHub Pages for hosting this e-Portfolio.</li>
+        <li>AI tools such as ChatGPT were used as learning support for debugging, code explanation, UI improvement, and understanding Android development concepts.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 MIMI NAZIRA BINTI MAZLAN | A209431 | BloomBuddy e-Portfolio</p>
+  </footer>
+</body>
+</html>
